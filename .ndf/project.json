@@ -40,10 +40,6 @@
       {
         "name": "stable",
         "ref": "main"
-      },
-      {
-        "name": "dev",
-        "ref": "develop"
       }
     ],
     "approval": {
