@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "ci": {
+    "required_checks": [
+      "check"
+    ]
+  },
+  "branch_strategy": {
+    "kind": "web-develop",
+    "release_strategy": "merge_base_branch",
+    "branches": {
+      "production": "main",
+      "base": "develop"
+    },
+    "sprint": {
+      "start": "base",
+      "integrate": "check",
+      "doc_prs": "base"
+    },
+    "release": {
+      "form": "package-plugin",
+      "version_store": {
+        "kind": "none"
+      },
+      "tag": null,
+      "github_release": false,
+      "cd": null,
+      "deliveries": [
+        {
+          "target": "main ブランチ",
+          "kind": "auto",
+          "trigger": "main へのマージ",
+          "branch": "main",
+          "channel": "production",
+          "versioned": true
+        }
+      ]
+    },
+    "channels": [
+      {
+        "name": "stable",
+        "ref": "main"
+      },
+      {
+        "name": "dev",
+        "ref": "develop"
+      }
+    ],
+    "approval": {
+      "target": "release_pr",
+      "via": "gate"
+    },
+    "merge": {
+      "actor": "ndf",
+      "method": "direct",
+      "commit": "merge",
+      "admin": false
+    },
+    "verify": null
+  }
+}
