@@ -6,16 +6,16 @@
     ]
   },
   "branch_strategy": {
-    "kind": "web-develop",
-    "release_strategy": "merge_base_branch",
+    "kind": "web-trunk",
+    "release_strategy": "trunk",
     "branches": {
       "production": "main",
-      "base": "develop"
+      "base": "main"
     },
     "sprint": {
-      "start": "base",
-      "integrate": "check",
-      "doc_prs": "base"
+      "start": "production",
+      "integrate": "release",
+      "doc_prs": "sprint"
     },
     "release": {
       "form": "package-plugin",
@@ -43,12 +43,12 @@
       }
     ],
     "approval": {
-      "target": "release_pr",
+      "target": "production_pr",
       "via": "gate"
     },
     "merge": {
       "actor": "ndf",
-      "method": "direct",
+      "method": "strict",
       "commit": "merge",
       "admin": false
     },
